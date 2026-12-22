@@ -40,7 +40,7 @@ export default function OrderForm({ lines, setQty, open }) {
       <label htmlFor={name}>{label}</label>
       <Tag id={name} name={name} value={form[name]} onChange={change} aria-invalid={!!errors[name]}
         aria-describedby={errors[name] ? `${name}-error` : undefined} {...{ ...props, wide: undefined }} />
-      {errors[name] && <p className="error" id={`${name}-error`}>{errors[name]}</p>}
+      {errors[name] && <p className="error" key={errors[name]} id={`${name}-error`}>{errors[name]}</p>}
     </div>
   )
 
@@ -55,15 +55,15 @@ export default function OrderForm({ lines, setQty, open }) {
                   <div><strong>{l.name} {l.size}</strong><br />{l.flavour}</div>
                   <div className="qty">
                     <button type="button" aria-label={`Minder ${l.name} ${l.size} ${l.flavour}`} onClick={() => setQty(l.key, l.qty - 1)}>−</button>
-                    <span>{l.qty}</span>
+                    <span translate="no">{l.qty}</span>
                     <button type="button" aria-label={`Meer ${l.name} ${l.size} ${l.flavour}`} onClick={() => setQty(l.key, l.qty + 1)}>+</button>
                   </div>
-                  <span className="amount">{euro(l.price * l.qty)}</span>
+                  <span className="amount" translate="no">{euro(l.price * l.qty)}</span>
                 </li>
               ))}
             </ul>
-            <p className="total"><span>Totaal vanaf</span><strong>{euro(sum)}</strong></p>
-            <p className="deposit"><span>Aanbetaling 50%</span><span>{euro(sum * shop.deposit)}</span></p>
+            <p className="total"><span>Totaal vanaf</span><strong translate="no">{euro(sum)}</strong></p>
+            <p className="deposit"><span>Aanbetaling 50%</span><span translate="no">{euro(sum * shop.deposit)}</span></p>
             <p className="small">Je betaalt nu nog niets. Nisha bevestigt eerst de prijs en de datum.</p>
           </>
         )}
@@ -93,7 +93,7 @@ export default function OrderForm({ lines, setQty, open }) {
         {message && (
           <div className="ready wide" ref={ready} tabIndex="-1">
             <h3>Nog één stap: verstuur je bericht</h3>
-            <pre>{message}</pre>
+            <pre translate="no">{message}</pre>
             {shop.whatsapp ? (
               <a className="button" href={whatsappLink(shop.whatsapp, message)} target="_blank" rel="noreferrer">Versturen via WhatsApp</a>
             ) : (
@@ -102,7 +102,7 @@ export default function OrderForm({ lines, setQty, open }) {
                 <a className="button light" href={`https://ig.me/m/${shop.instagram}`} target="_blank" rel="noreferrer">Plak in Instagram DM</a>
               </>
             )}
-            <p className="small" aria-live="polite">{copied || (shop.whatsapp ? 'WhatsApp opent met je bestelling. Druk daar op verzenden.' : 'Kopieer eerst, open dan Instagram en plak je bestelling.')}</p>
+            <p className="small" aria-live="polite"><span key={copied}>{copied || (shop.whatsapp ? 'WhatsApp opent met je bestelling. Druk daar op verzenden.' : 'Kopieer eerst, open dan Instagram en plak je bestelling.')}</span></p>
           </div>
         )}
       </div>

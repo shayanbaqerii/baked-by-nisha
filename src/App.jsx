@@ -18,6 +18,8 @@ function Wave({ flip }) {
   )
 }
 
+// Browser translation replaces text nodes behind React's back. Text that changes
+// therefore gets translate="no" or a key, so React puts in a fresh element.
 export default function App() {
   const [lines, setLines] = useState([])
 
@@ -40,7 +42,7 @@ export default function App() {
         <nav aria-label="Hoofdmenu">
           <a href="#smaken">Smaken</a>
           <a href="#prijzen">Prijzen</a>
-          <a className="button small" href="#bestellen">Bestellen{count > 0 && ` (${count})`}</a>
+          <a className="button small" href="#bestellen">Bestellen{count > 0 && <span key={count} translate="no">&nbsp;({count})</span>}</a>
         </nav>
       </header>
 
@@ -124,9 +126,9 @@ export default function App() {
 }
 
 function Product({ product, lines, onAdd }) {
-  const [flavour, setFlavour] = useState(flavours[0].name)
+  const [flavour, setFlavour] = useState(flavours[0].id)
   const inCart = lines.filter((l) => l.id === product.id).reduce((n, l) => n + l.qty, 0)
-  const chosen = flavours.find((f) => f.name === flavour)
+  const chosen = flavours.find((f) => f.id === flavour)
   return (
     <li>
       <img src={chosen.image} alt="" width="360" height="475" />
@@ -134,13 +136,13 @@ function Product({ product, lines, onAdd }) {
       <label>
         <span className="hidden">Smaak voor {product.name} {product.size}</span>
         <select value={flavour} onChange={(e) => setFlavour(e.target.value)}>
-          {flavours.map((f) => <option key={f.id}>{f.name}</option>)}
+          {flavours.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
         </select>
       </label>
-      <button className="button" type="button" onClick={() => onAdd(product, flavour)}>
+      <button className="button" type="button" onClick={() => onAdd(product, chosen.name)}>
         Toevoegen<span className="hidden">: {product.name} {product.size}</span>
       </button>
-      <p className="added" aria-live="polite">{inCart > 0 && `${inCart} in je bestelling`}</p>
+      <p className="added" aria-live="polite">{inCart > 0 && <span key={inCart}>{inCart} in je bestelling</span>}</p>
     </li>
   )
 }
