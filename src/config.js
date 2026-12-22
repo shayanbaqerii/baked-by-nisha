@@ -7,7 +7,7 @@ import aardbei from './assets/aardbei.webp'
 export const shop = {
   // International format, digits only: 06 12345678 becomes '31612345678'.
   // This number is visible to everyone who visits the site.
-  whatsapp: '',
+  whatsapp: '31645623471',
   instagram: 'bakedbynisha_',
   city: 'Deventer',
   opensOn: '2027-01-06',
