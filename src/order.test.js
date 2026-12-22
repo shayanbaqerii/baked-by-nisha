@@ -16,6 +16,10 @@ describe('order', () => {
     expect(isOpen(new Date(2027, 0, 5), '2027-01-06')).toBe(false)
     expect(isOpen(new Date(2027, 0, 6), '2027-01-06')).toBe(true)
   })
+  it('has no limit when the dates are empty, apart from the five days of notice', () => {
+    expect(isOpen(new Date(2026, 11, 22), '')).toBe(true)
+    expect(earliestPickup(new Date(2026, 11, 22), { leadDays: 5, firstPickup: '' })).toBe('2026-12-27')
+  })
   it('adds up quantities', () => expect(total([line, { ...line, price: 30, qty: 1 }])).toBe(150))
   it('accepts a complete order and refuses missing or early details', () => {
     expect(validate([line], form, '2027-01-16')).toEqual({})

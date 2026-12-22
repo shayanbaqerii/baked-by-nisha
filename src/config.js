@@ -10,8 +10,9 @@ export const shop = {
   whatsapp: '31645623471',
   instagram: 'bakedbynisha_',
   city: 'Deventer',
-  opensOn: '2027-01-06',
-  firstPickup: '2027-01-16',
+  // Leave these dates empty for no limit. Example: '2027-01-06'.
+  opensOn: '',
+  firstPickup: '',
   leadDays: 5,
   deposit: 0.5,
   // Required on the site once the business is registered.
